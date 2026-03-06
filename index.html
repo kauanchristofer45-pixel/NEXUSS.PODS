@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUSS.PODS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins;
+background:#0f0f0f;
+color:white;
+}
+
+header{
+background:linear-gradient(90deg,#7B2CFF,#00E0FF);
+padding:20px;
+text-align:center;
+font-size:28px;
+font-weight:800;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.card{
+background:#1c1c1c;
+padding:20px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 0 15px rgba(123,44,255,0.4);
+}
+
+.price{
+color:#00E0FF;
+font-size:20px;
+margin:10px;
+}
+
+button{
+background:#7B2CFF;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+color:white;
+cursor:pointer;
+}
+
+.cart{
+position:fixed;
+right:0;
+top:0;
+width:300px;
+height:100%;
+background:#111;
+padding:20px;
+overflow:auto;
+}
+
+.cart-item{
+background:#1c1c1c;
+padding:10px;
+margin:10px 0;
+border-radius:8px;
+}
+
+.qty{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-top:5px;
+}
+
+.checkout{
+background:#00E0FF;
+color:black;
+font-weight:bold;
+width:100%;
+margin-top:10px;
+}
+
+#payment{
+display:none;
+padding:30px;
+text-align:center;
+}
+
+input{
+padding:10px;
+width:80%;
+margin:10px;
+border-radius:8px;
+border:none;
+}
+
+@media(max-width:800px){
+
+.cart{
+position:relative;
+width:100%;
+height:auto;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>NEXUSS.PODS</header>
+
+<div class="products">
+
+<div class="card">
+<h3>Elfbar TE 30K</h3>
+<p class="price">R$110</p>
+<button onclick="add('Elfbar TE 30K',110)">Adicionar</button>
+</div>
+
+<div class="card">
+<h3>Elfbar 40K IceKing</h3>
+<p class="price">R$115</p>
+<button onclick="add('Elfbar 40K',115)">Adicionar</button>
+</div>
+
+<div class="card">
+<h3>V400Mix</h3>
+<p class="price">R$120</p>
+<button onclick="add('V400Mix',120)">Adicionar</button>
+</div>
+
+<div class="card">
+<h3>Elfbar BC15K</h3>
+<p class="price">R$90</p>
+<button onclick="add('BC15K',90)">Adicionar</button>
+</div>
+
+<div class="card">
+<h3>Elfbar GH23000</h3>
+<p class="price">R$120</p>
+<button onclick="add('GH23000',120)">Adicionar</button>
+</div>
+
+</div>
+
+<div class="cart">
+
+<h2>🛒 Carrinho</h2>
+
+<div id="cart"></div>
+
+<h3>Total: R$ <span id="total">0</span></h3>
+
+<button class="checkout" onclick="finalizar()">Finalizar Compra</button>
+
+</div>
+
+<div id="payment">
+
+<h2>Finalizar Pedido</h2>
+
+<p>Digite seu endereço:</p>
+
+<input id="endereco" placeholder="Rua / Número / Bairro">
+
+<br>
+
+<h3>Total: R$ <span id="total2"></span></h3>
+
+<p>PIX:</p>
+
+<input id="pix" value="dzdianx@gmail.com" readonly>
+
+<br>
+
+<button onclick="copiarPix()">Copiar PIX</button>
+
+</div>
+
+<script>
+
+let cart=[]
+let total=0
+
+function add(nome,valor){
+
+let item=cart.find(p=>p.nome===nome)
+
+if(item){
+
+item.qtd++
+
+}else{
+
+cart.push({nome,valor,qtd:1})
+
+}
+
+update()
+
+}
+
+function update(){
+
+let area=document.getElementById("cart")
+area.innerHTML=""
+
+total=0
+
+cart.forEach((p,i)=>{
+
+area.innerHTML+=`
+
+<div class="cart-item">
+
+${p.nome}
+
+<div class="qty">
+
+<button onclick="menos(${i})">-</button>
+
+${p.qtd}
+
+<button onclick="mais(${i})">+</button>
+
+<button onclick="remover(${i})">❌</button>
+
+</div>
+
+</div>
+
+`
+
+total+=p.valor*p.qtd
+
+})
+
+document.getElementById("total").innerText=total
+
+}
+
+function mais(i){
+
+cart[i].qtd++
+
+update()
+
+}
+
+function menos(i){
+
+if(cart[i].qtd>1){
+
+cart[i].qtd--
+
+}else{
+
+cart.splice(i,1)
+
+}
+
+update()
+
+}
+
+function remover(i){
+
+cart.splice(i,1)
+
+update()
+
+}
+
+function finalizar(){
+
+document.querySelector(".products").style.display="none"
+
+document.querySelector(".cart").style.display="none"
+
+document.getElementById("payment").style.display="block"
+
+document.getElementById("total2").innerText=total
+
+}
+
+function copiarPix(){
+
+let pix=document.getElementById("pix")
+
+pix.select()
+
+document.execCommand("copy")
+
+alert("PIX copiado!")
+
+}
+
+</script>
+
+</body>
+</html>
